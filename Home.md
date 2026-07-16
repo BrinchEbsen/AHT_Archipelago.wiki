@@ -247,7 +247,11 @@ When a boss' easy mode is enabled, each hit from the player deals triple damage,
 
 Type: Boolean
 
-Initialized in the **patch** area to `true` if items in the shop should not subtract gems when purchased. Also changes the text to say "Unlocked at x Gems" instead of just "x Gems".
+Initialized in the **patch** area to `true` to make a few things happen:
+
+- Items in the shop don't subtract gems when purchased.
+- Changes the text to say "Unlocked at x Gems" instead of just "x Gems".
+- Makes the "cost" field in the shop item struct be one S32 value instead of two U16 values.
 
 ### `teleport_anywhere`
 
@@ -291,17 +295,17 @@ The first item is a teleport ticket by default and should be left untouched by t
 
 This array follows the standard format used by the game. The value `xls_shop_rowcount` controls the amount of items read by the game from this table. Each entry is a 32 byte struct with info about a shopping item:
 
-| Name           | Type     | Description                                                                                                                         |
-|----------------|----------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Entity         | HashCode | The HashCode of the Entity (3D model) used for the shop item.                                                                       |
-| File           | HashCode | The HashCode of the file containing the Entity used for the shop item.<br>In vanilla this is always `HT_File_Panel` (`0x01000028`). |
-| ItemText       | HashCode | Unused.                                                                                                                             |
-| DescText       | HashCode | The HashCode for the text string shown in the item's description.                                                                   |
-| cost           | U16[2]   | Two values for the item's cost. The first is for the main shop cost, the second is the remote shop cost.                            |
-| Count          | S16      | The amount of the item that can be purchased. Always either 1 (one-time-purchase) or -1 (which means unlimited).                    |
-| Num            | S16      | The amount of the item available. 0 means unlimited.                                                                                |
-| AvailableFlags | U32      | The ability flags that must be set before this item can be purchased.                                                               |
-| BroughtFlags   | U32      | The ability flags that are set upon this item being purchased.                                                                      |
+| Name           | Type       | Description                                                                                                                                                                                                         |
+|----------------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Entity         | HashCode   | The HashCode of the Entity (3D model) used for the shop item.                                                                                                                                                       |
+| File           | HashCode   | The HashCode of the file containing the Entity used for the shop item.<br>In vanilla this is always `HT_File_Panel` (`0x01000028`).                                                                                 |
+| ItemText       | HashCode   | Unused.                                                                                                                                                                                                             |
+| DescText       | HashCode   | The HashCode for the text string shown in the item's description.                                                                                                                                                   |
+| cost           | U16[2]/S32 | If `shop_unlock_mode` is off: Two 16-bit values for the item's cost. The first is for the main shop cost, the second is the remote shop cost.<br>If `shop_unlock_mode` is on: One 32-bit value for the item's cost. |
+| Count          | S16        | The amount of the item that can be purchased. Always either 1 (one-time-purchase) or -1 (which means unlimited).                                                                                                    |
+| Num            | S16        | The amount of the item available. 0 means unlimited.                                                                                                                                                                |
+| AvailableFlags | U32        | The ability flags that must be set before this item can be purchased.                                                                                                                                               |
+| BroughtFlags   | U32        | The ability flags that are set upon this item being purchased.                                                                                                                                                      |
 
 (Note: HashCodes are 4 bytes.)
 
@@ -326,11 +330,11 @@ When the client adds custom shop items, it should follow these guidelines:
 - `HT_Entity_Shop_RightsOfPassage`  (`0x0200023c`) - Teleport ticket
 - `HT_Entity_Shop_TeleportMainShop` (`0x0200023d`) - Teleport ticket (yellower unused variant)
 
-*File* should be left as `HT_File_Panel` (`0x01000028`).
+*File* should be left as `HT_File_Panel` (`0x01000028`). This file is always guaranteed to be loaded, and so is safe to use.
 
 Both *ItemText* and *DescText* should get a custom hashcode corresponding to a text element in the `shop_text` array. Just make both *ItemText* and *DescText* the same value.
 
-The *cost* values are self-explanatory. Make the first value the main shop cost and the second value the remote shop cost.
+The *cost* values depend on the `shop_unlock_mode` setting. If on, write a single price as a 32-bit signed value. If off, write two 16-bit unsigned values, the first for the main shop price, and the second for the remote shop price.
 
 Leave *count* as 1 (makes each item be a one-time purchase).
 
@@ -350,7 +354,7 @@ The 98 byte structure of each element looks like this:
 |-------------|-----------|------------------------------------------------------------------------|
 | been_bought | Boolean   | 0 if the item hasn't been bought, 1 if it has. Written to by the game. |
 | padding     | U8        | Padding byte, leave as 0.                                              |
-| text        | wchar[48] | The UTF-16 string. 48 max characters.                                  |
+| text        | wchar[48] | The null-terminated UTF-16 string. 48 max characters.                  |
 
 The custom HashCode used in the shop items have the format `0x2801XXXX`. The `XXXX` should be the index of the text element.
 
