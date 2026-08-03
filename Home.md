@@ -52,6 +52,26 @@ u8 mask = 1 << bit;
 bool obtained = (bitfield[byte] & mask) != 0;
 ```
 
+### `shoppad_bitfield`
+
+Type: U8 array of length 5
+
+A bitfield for which of the 37 shop pads are enabled in this save.
+If `unlock_all_shops` is enabled, all 37 bits are set by the game when the save is started.
+
+An example algorithm in C to read a specific shop pad bit at index `i`:
+
+```C
+int byte = i / 8;
+int bit = i % 8;
+
+u8 mask = 1 << bit;
+
+bool unlocked = (bitfield[byte] & mask) != 0;
+```
+
+Note: If shop pads are unlocked by the client, it's recommended to also enable `disable_shop_pad_proximity_activate`, to disable the game unlocking shop pad locations itself.
+
 ### `num_gem_packs_received`
 
 Type: U8
@@ -195,7 +215,7 @@ This is what determines if the "Settings not initialized" or "Settings initializ
 
 Type: U32
 
-The lower 4 bytes of the multiworld seed. Used to ensure that the **patch** settings matches the save file if it's continued. A warning is displayed on the file select screen is shown if there's a mismatch.
+The lower 4 bytes of the multiworld seed. Used to ensure that the **patch** settings matches the save file if it's continued. A warning is displayed on the file select screen if there's a mismatch.
 
 ### `init`
 
@@ -266,6 +286,12 @@ Initialized in the **patch** area to `true` to make the shop pad teleport ticket
 Type: Boolean
 
 Initialized in the **patch** area to `true` to immediately unlock every shop pad teleport location from the start of the game.
+
+### `disable_shop_pad_proximity_activate`
+
+Type: Boolean
+
+Disables the behavior where the game unlocks a shop pad for teleporting when you get close to it.
 
 ### `xls_shop_sheetcount_ALWAYS_1`
 
