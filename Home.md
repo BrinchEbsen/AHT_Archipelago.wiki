@@ -70,7 +70,7 @@ u8 mask = 1 << bit;
 bool unlocked = (bitfield[byte] & mask) != 0;
 ```
 
-Note: If shop pads are unlocked by the client, it's recommended to also enable `disable_shop_pad_proximity_activate`, to disable the game unlocking shop pad locations itself.
+Note: If shop pads are unlocked by the client, it's recommended to also enable `disable_shop_pad_proximity_activate` and `disable_main_shop_always_available`, to disable the game unlocking shop pad locations itself.
 
 ### `num_gem_packs_received`
 
@@ -124,7 +124,7 @@ The outgoing deathlink signal. Set to a non-zero value by the game if the player
 
 The game will intentionally not set this value if the death was a result of an ingoing deathlink, to prevent infinite loops.
 
-The value it's set to determine the reason for the death, though for now there's only a possible value of 1 (default).
+The value it's set to determine the reason for the death. A list of values, their causes, and death messages can be found in this spreadsheet (in the "Deathlink Messages" sheet): <https://docs.google.com/spreadsheets/d/14skMNXsPvHhexW8UzYViEYvi8oa6bShPJcKt2d6R3kg/edit?usp=sharing>
 
 ### `infinite_butterfly_jar`
 
@@ -164,13 +164,15 @@ Initialized to `true` in the **patch** area if the cutscene skipping feature sho
 
 When enabled, the player can skip (most) cutscenes with the Y button.
 
-### `allow_teleport_to_hub`
+### `instant_teleport_mode`
 
-Type: Boolean
+Type: U8
 
-Initialized to `true` in the **patch** area if the option to teleport back to HUB should be present in the pause menu.
+The type of convenience option to present on the pause menu.
 
-This setting is always on.
+- 0: None.
+- 1: Teleport to HUB - Holding Y will warp the player to the HUB's realm teleporter.
+- 2: Shop anywhere - Pressing Y will open the shop without the need of a shop pad. Can only be accessed if the player idle/walking on the ground and is Spyro.
 
 ### `disable_popups`
 
@@ -292,6 +294,12 @@ Initialized in the **patch** area to `true` to immediately unlock every shop pad
 Type: Boolean
 
 Disables the behavior where the game unlocks a shop pad for teleporting when you get close to it.
+
+### `disable_main_shop_always_available`
+
+Type: Boolean
+
+Disables the behavior where a realm's main shop is always selectable on the shop teleport menu, even if it hasn't been activated yet by getting close to it.
 
 ### `xls_shop_sheetcount_ALWAYS_1`
 
