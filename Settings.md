@@ -128,7 +128,7 @@ Set to `true` by the client if the game should turn on the double gem powerup pe
 
 Type: Boolean
 
-Initialized to `true` in the **patch** area if the fireworks are randomized (items in the multiworld) this playthrough. Even if `false`, the game will report the fireworks in the `location_bitfield` when lit. This setting simply determines if the fireworks are shown as checkboxes on the minimap.
+Initialized to `true` in the **patch** area if the fireworks are randomized (items in the multiworld) this playthrough. Even if `false`, the game will report the fireworks in the `location_bitfield` when lit. This setting simply determines if the fireworks are shown among the [map icons](overview#map-icons).
 
 ## `randomize_shop`
 

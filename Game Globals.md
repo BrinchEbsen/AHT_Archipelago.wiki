@@ -6,12 +6,12 @@ Type: U32 array of length 16
 
 Address: `0x80465C88`
 
-The array of flags for [objectives](overview#objective).
+The array of flags for [objectives](overview#objective) (a list of relevant ones found [here](objectives)).
 
 Example algorithm in C to get the state of an objective from a specific hashcode `hash`:
 
 ```C
-int index = hash & 0xFFFF;
+int index = (hash & 0xFFFF) - 1;
 
 int u32_index = index / 32;
 int bit_index = index % 32;
@@ -20,59 +20,6 @@ u32 value = objectives_array[u32_index];
 
 bool objective_set = (value & (1 << bit_index)) != 0;
 ```
-
-## Light Gem Count
-
-Type: S32
-
-Address: `0x80465BB6`
-
-The global amount of Light Gems collected on the save file.
-
-## Dark Gem Count
-
-Type: S32
-
-Address: `0x80465BB7`
-
-The global amount of Dark Gems collected on the save file.
-
-## Dragon Egg Count
-
-Type: S32
-
-Address: `0x80465BB8`
-
-The global amount of Dragon Eggs collected on the save file.
-
-## Gem Count
-
-Type: S32
-
-Address: `0x80465B68`
-
-The global amount of gems collected on the save file.
-
-## Lock Pick Count
-
-Type S8
-
-Address: `0x80465b70`
-
-The global amount of lock picks in the player's inventory.
-
-## Current Breath
-
-Type: S32
-
-Address: `0x80465B60`
-
-The currently selected breath.
-
-- 1: Fire
-- 2: Water
-- 4: Ice
-- 8: Electric
 
 ## Ability Flags
 
@@ -108,6 +55,59 @@ Notes:
 - The items labelled "custom" are non-vanilla flags implemented into the mod.
 - The client doesn't need to touch the double gem flag. When the shop is randomized, double gem can simply be turned on infinitely by enabling the gamestate setting [`infinite_double_gem`](settings#infinite_double_gem).
 - The effects of the "first lock pick purchased" flag are only enforced by the "AvailableFlags" in the [shop item struct](settings#xls_shop_items). In the vanilla game, every item other than the lock pick has this flag set, such that they require you to have purchased a lock pick before being bought. Simply leave this flag as 0 in the custom shop items to let the player purchase them anytime.
+
+## Current Breath
+
+Type: S32
+
+Address: `0x80465B60`
+
+The currently selected breath.
+
+## Gem Count
+
+Type: S32
+
+Address: `0x80465B68`
+
+The amount of gems collected on the save file.
+
+## Lock Pick Count
+
+Type S8
+
+Address: `0x80465b70`
+
+The amount of lock picks in the player's inventory.
+
+## Light Gem Count
+
+Type: S32
+
+Address: `0x80465BB6`
+
+The global amount of Light Gems collected on the save file.
+
+## Dark Gem Count
+
+Type: S32
+
+Address: `0x80465BB7`
+
+The global amount of Dark Gems collected on the save file.
+
+## Dragon Egg Count
+
+Type: S32
+
+Address: `0x80465BB8`
+
+The global amount of Dragon Eggs collected on the save file.
+
+- 1: Fire
+- 2: Water
+- 4: Ice
+- 8: Electric
 
 ## Fire Bombs
 
@@ -147,7 +147,7 @@ Type: S32
 
 Address: `0x80465B88`
 
-The state of the game's "GameLoop" process. This is simply the general process for running the game logic while playing in a save file. If this value is 3 (Running), the player is playing in a savefile.
+The state of the game's "GameLoop" process. The GameLoop is the general process for running the game logic while playing in a save file. If this value is 3 (Running), the player is playing in a savefile.
 
 ## GameLoop Paused State
 

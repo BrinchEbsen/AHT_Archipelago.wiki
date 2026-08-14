@@ -26,7 +26,7 @@ Many things in the game are referenced by a hashcode. A hashcode is a 32-bit num
 
 The official hashcodes for Spyro: A Hero's Tail can be found here: <https://github.com/eurotools/hashcodes/blob/main/spyro/albert/hashcodes.h>
 
-As seen in `hashcodes.h`, each hashcode has a label associated with each value. Hashcodes are split into "namespaces", which means the upper bytes determine what "kind" of hashcode it is. For example, hashcodes with a value that starts with `0x01` are file hashcodes (the labels that start with `HT_File`). The lower bytes are an incremental ID for each individual hashcode.
+As seen in `hashcodes.h`, each hashcode has a label associated with its value. Hashcodes are split into "namespaces", which means the upper bytes determine what "kind" of hashcode it is. For example, hashcodes with a value that starts with `0x01` are file hashcodes (the labels that start with `HT_File`). The lower bytes are an incremental ID for each individual hashcode.
 
 For example, the hashcode `HT_Script_Jump` has the value `0x0400000d`. It is in the namespace `0x04` (Script), and has the ID `0xd`.
 
@@ -36,4 +36,17 @@ A 3D model.
 
 ### Objective
 
-A persistent flag on the save file that tracks progress. Each objective is idenfitied by a hashcode in the namespace `0x44`.
+A persistent flag on the save file that tracks progress, stored in a large [bitfield](game-globals#objectives-array). Each objective is idenfitied by a hashcode in the namespace `0x44`.
+
+## Map Icons
+
+Icons are displayed on the minimap like a sort of built-in poptracker. The client needs UniversalTracker to show which locations are reachable, so map icons are only enabled when `ut_enabled` is `true`.
+
+The appearance of the icons are checkboxes, which change based on the location's corresponding bits in the [location bitfield](settings#location_bitfield). An icon is green when it is reachable (in logic), and red if not. They are checked if they are collected, and unchecked if not.
+
+Notes:
+
+- Icons for fireworks will only be shown if [`fireworks_are_randomized`](settings#fireworks_are_randomized) is `true`.
+- Certain icons have been nudged a bit compared to their actual in-game location, in the cases where icons were overlapping too much, or were placed outside the viewable area on the minimap.
+- Bosses are locations too, but the boss arenas don't have minimaps. Therefore, the checkbox is placed on the boss barrier in the main level the entrance is in.
+- Ball gadget stages don't have checkboxes, so a checkbox is placed on the stations that lead to them. The checkbox is green if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.

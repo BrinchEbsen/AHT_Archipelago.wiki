@@ -3,3 +3,5 @@ This wiki serves as a reference for developers of this archipelago, or simply th
 - [Overview](overview)
 - [Settings](settings)
 - [Notification System](notification-system)
+- [Game Globals](game-globals)
+- [Objectives](objectives)
