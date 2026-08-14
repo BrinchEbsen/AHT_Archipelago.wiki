@@ -1,6 +1,4 @@
-# General
-
-These are all variables in the settings struct stored in both the **patch** and **gamestate** areas, in order of memory location.
+These are all variables in the settings struct stored in both the **patch** and **gamestate** areas, in order of memory location. The addresses for these are all printed in Dolphin's log.
 
 ## `location_bitfield`
 
@@ -319,7 +317,7 @@ This array follows the standard format used by the game. The value `xls_shop_row
 
 | Name           | Type       | Description                                                                                                                                                                                                         |
 |----------------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Entity         | HashCode   | The HashCode of the Entity (3D model) used for the shop item.                                                                                                                                                       |
+| Entity         | HashCode   | The HashCode of the Entity used for the shop  item.                                                                                                                                                                 |
 | File           | HashCode   | The HashCode of the file containing the Entity used for the shop item.<br>In vanilla this is always `HT_File_Panel` (`0x01000028`).                                                                                 |
 | ItemText       | HashCode   | Unused.                                                                                                                                                                                                             |
 | DescText       | HashCode   | The HashCode for the text string shown in the item's description.                                                                                                                                                   |
@@ -329,11 +327,9 @@ This array follows the standard format used by the game. The value `xls_shop_row
 | AvailableFlags | U32        | The ability flags that must be set before this item can be purchased.                                                                                                                                               |
 | BroughtFlags   | U32        | The ability flags that are set upon this item being purchased.                                                                                                                                                      |
 
-(Note: HashCodes are 4 bytes.)
-
 When the client adds custom shop items, it should follow these guidelines:
 
-*Entity* can be any 3D model from the file `HT_File_Panel`, which includes:
+[*Entity*](overview#entity) can be any that are present in the file `HT_File_Panel`, which includes:
 
 - `HT_Entity_Lockpicker`            (`0x0200014c`) - Lock Pick
 - `HT_Entity_SparxHit`              (`0x0200014b`) - Butterfly bottle
@@ -354,7 +350,7 @@ When the client adds custom shop items, it should follow these guidelines:
 
 *File* should be left as `HT_File_Panel` (`0x01000028`). This file is always guaranteed to be loaded, and so is safe to use.
 
-Both *ItemText* and *DescText* should get a custom hashcode corresponding to a text element in the `shop_text` array. Just make both *ItemText* and *DescText* the same value.
+Both *ItemText* and *DescText* should get a custom [hashcode](overview#hashcodes) corresponding to a text element in the `shop_text` array. Just make both *ItemText* and *DescText* the same value.
 
 The *cost* values depend on the `shop_unlock_mode` setting. If on, write a single price as a 32-bit signed value. If off, write two 16-bit unsigned values, the first for the main shop price, and the second for the remote shop price.
 
@@ -368,7 +364,7 @@ Once all items have been written, write the total number of items to the `xls_sh
 
 Type: Shop text array of length 60
 
-The array of custom text elements used by the custom shop items in `xls_shop_items`. Each text element is distinguished by a custom HashCode (4 bytes) stored in the shop item. Each element also stores the boolean value for whether the custom item has been purchased or not.
+The array of custom text elements used by the custom shop items in `xls_shop_items`. Each text element is distinguished by a custom [hashcode](overview#hashcodes) stored in the shop item. Each element also stores the boolean value for whether the custom item has been purchased or not.
 
 The 98 byte structure of each element looks like this:
 
@@ -378,6 +374,6 @@ The 98 byte structure of each element looks like this:
 | padding     | U8        | Padding byte, leave as 0.                                              |
 | text        | wchar[48] | The null-terminated UTF-16 string. 48 max characters.                  |
 
-The custom HashCode used in the shop items have the format `0x2801XXXX`. The `XXXX` should be the index of the text element.
+The custom hashcode used in the shop items have the format `0x2801XXXX`. The incrementing ID (`XXXX`) should be the index of the text element.
 
-So the first custom item in `xls_shop_items` should store `0x28010000` as its *ItemText* and *DescText* HashCodes, which points to the first text element in `shop_text`. The second custom item should store `0x28010001`, which points to the second text element, and so on.
+So the first custom item in `xls_shop_items` should store `0x28010000` as its *ItemText* and *DescText* hashcodes, which points to the first text element in `shop_text`. The second custom item should store `0x28010001`, which points to the second text element, and so on.
