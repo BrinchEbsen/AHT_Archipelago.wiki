@@ -1,4 +1,4 @@
-# Settings
+# General
 
 These are all variables in the settings struct stored in both the **patch** and **gamestate** areas, in order of memory location.
 

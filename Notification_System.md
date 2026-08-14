@@ -1,4 +1,4 @@
-# Notification System
+# General
 
 Also printed in the Dolphin log window on boot is the addresses for the values controlling the notifications shown on screen.
 
