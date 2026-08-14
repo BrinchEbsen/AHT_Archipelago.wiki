@@ -260,6 +260,7 @@ Initialized in the **patch** area to `true` to make a few things happen:
 - Items in the shop don't subtract gems when purchased.
 - Changes the text to say "Unlocked at x Gems" instead of just "x Gems".
 - Makes the "cost" field in the shop item struct be one S32 value instead of two U16 values.
+- If `ut_enabled` is `true`, draws text to the pause menu screen showing how many gems are expected (`total_gems_in_logic`) and how many are available (`total_gems_available`).
 
 ## `teleport_anywhere`
 
@@ -286,6 +287,24 @@ Disables the behavior where the game unlocks a shop pad for teleporting when you
 Type: Boolean
 
 Disables the behavior where a realm's main shop is always selectable on the shop teleport menu, even if it hasn't been activated yet by getting close to it.
+
+## `total_gems_in_logic`
+
+Type: S32
+
+Not used by the mod itself, but displayed on the pause screen as the number of gems the player is expected to have logic-wise. This is only displayed if `shop_unlock_mode` and `ut_enabled` are on.
+
+## `total_gems_available`
+
+Type: S32
+
+Not used by the mod itself, but displayed on the pause screen as the total number of gems the player has access to, logic-wise. This is only displayed if `shop_unlock_mode` and `ut_enabled` are on.
+
+## `ut_enabled`
+
+Type: Boolean
+
+Whether the client has access to UniversalTracker, which is needed for showing minimap icons and gem logic on the screen. The mod will show messages saying those features are unavailable if this is set to `false`.
 
 ## `xls_shop_sheetcount_ALWAYS_1`
 
@@ -324,8 +343,8 @@ This array follows the standard format used by the game. The value `xls_shop_row
 | cost           | U16[2]/S32 | If `shop_unlock_mode` is off: Two 16-bit values for the item's cost. The first is for the main shop cost, the second is the remote shop cost.<br>If `shop_unlock_mode` is on: One 32-bit value for the item's cost. |
 | Count          | S16        | The amount of the item that can be purchased. Always either 1 (one-time-purchase) or -1 (which means unlimited).                                                                                                    |
 | Num            | S16        | The amount of the item available. 0 means unlimited.                                                                                                                                                                |
-| AvailableFlags | U32        | The ability flags that must be set before this item can be purchased.                                                                                                                                               |
-| BroughtFlags   | U32        | The ability flags that are set upon this item being purchased.                                                                                                                                                      |
+| AvailableFlags | U32        | The [ability flags](game-globals#ability-flags) that must be set before this item can be purchased.                                                                                                                 |
+| BroughtFlags   | U32        | The [ability flags](game-globals#ability-flags) that are set upon this item being purchased.                                                                                                                        |
 
 When the client adds custom shop items, it should follow these guidelines:
 

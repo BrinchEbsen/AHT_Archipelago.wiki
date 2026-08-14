@@ -16,6 +16,8 @@ The client should check the version number at this address to make sure it's com
 
 A struct with several settings and variables is set up in two places in memory, the **patch** area and the **gamestate** area. The initial settings for the archipelago save is written to the **patch** struct first. Once a new file is started, the settings are copied over from **patch** to **gamestate** by the game, after which the **gamestate** struct is used by the game while the save is being played, and the **patch** area is no longer used for anything. The **gamestate** area values persist in the save file on the memory card.
 
+Certain settings should *only* be set up in the **patch** area, and are not touched in the **gamestate** area while the save is being played.
+
 ## Game Terminology
 
 ### Hashcodes
@@ -34,4 +36,4 @@ A 3D model.
 
 ### Objective
 
-A persistent flag on the save file that tracks progress.
+A persistent flag on the save file that tracks progress. Each objective is idenfitied by a hashcode in the namespace `0x44`.
