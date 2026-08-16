@@ -14,7 +14,7 @@ The client should check the version number at this address to make sure it's com
 
 ## The Patch/Gamestate System
 
-A struct with several settings and variables is set up in two places in memory, the **patch** area and the **gamestate** area. The initial settings for the archipelago save is written to the **patch** struct first. Once a new file is started, the settings are copied over from **patch** to **gamestate** by the game, after which the **gamestate** struct is used by the game while the save is being played, and the **patch** area is no longer used for anything. The **gamestate** area values persist in the save file on the memory card.
+A struct with several [settings](settings) and variables is set up in two places in memory, the **patch** area and the **gamestate** area. The initial settings for the archipelago save is written to the **patch** struct first. Once a new file is started, the settings are copied over from **patch** to **gamestate** by the game, after which the **gamestate** struct is used by the game while the save is being played, and the **patch** area is no longer used for anything. The **gamestate** area values persist in the save file on the memory card.
 
 Certain settings should *only* be set up in the **patch** area, and are not touched in the **gamestate** area while the save is being played.
 
@@ -49,4 +49,4 @@ Notes:
 - Icons for fireworks will only be shown if [`fireworks_are_randomized`](settings#fireworks_are_randomized) is `true`.
 - Certain icons have been nudged a bit compared to their actual in-game location, in the cases where icons were overlapping too much, or were placed outside the viewable area on the minimap.
 - Bosses are locations too, but the boss arenas don't have minimaps. Therefore, the checkbox is placed on the boss barrier in the main level the entrance is in.
-- Ball gadget stages don't have checkboxes, so a checkbox is placed on the stations that lead to them. The checkbox is green if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.
+- Ball gadget stages don't have minimaps, so a checkbox is placed on the stations that lead to them. The checkbox is green if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.

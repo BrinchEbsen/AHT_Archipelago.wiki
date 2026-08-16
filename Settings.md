@@ -373,7 +373,7 @@ Both *ItemText* and *DescText* should get a custom [hashcode](overview#hashcodes
 
 The *cost* values depend on the `shop_unlock_mode` setting. If on, write a single price as a 32-bit signed value. If off, write two 16-bit unsigned values, the first for the main shop price, and the second for the remote shop price.
 
-Leave *count* as 1 (makes each item be a one-time purchase).
+Leave *count* as 1 (makes each item a one-time purchase).
 
 Leave the rest of the values as 0.
 
