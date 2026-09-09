@@ -6,6 +6,8 @@ Type: U8 array of length 80
 
 One long bitfield for every location in the multiworld. This includes collectables, objectives for NPC quests or minigames, "junk chests" (locked chests without a Dragon Egg or Light Gem), dragon elder abilities, bosses and fireworks.
 
+Spreadsheet with the bitfield index of each location (note that the rest of the information is outdated): <https://docs.google.com/spreadsheets/d/1p3uPDuDFvcDcdNjSUojGUHYuH9WlPryn5qd2R5Q4KsI/edit?usp=sharing>
+
 Every element is stored as two bits. The first is 1 if the item has been collected, and the second is 1 if it's deemed "reachable". The "collected" bit is set by the game, the "reachable" bit is set by the client and determines which checkboxes in the minimap are green or red.
 
 An example algorithm in C to read a specific item at index `i`:
@@ -20,6 +22,8 @@ u8 collected_mask = 0b01 << bit;
 bool reachable = (bitfield[byte] & reachable_mask) != 0;
 bool collected = (bitfield[byte] & collected_mask) != 0;
 ```
+
+Every time a location is marked "collected" by the mod, the message "`Set location flag index [index]`" is printed to the log.
 
 ## `keyring_bitfield`
 
@@ -56,7 +60,7 @@ u8 mask = 1 << bit;
 bool unlocked = (bitfield[byte] & mask) != 0;
 ```
 
-Note: If shop pads are unlocked by the client, it's recommended to also enable `disable_shop_pad_proximity_activate` and `disable_main_shop_always_available`, to disable the game unlocking shop pad locations itself.
+Note: If shop pads are unlocked by the client, it's recommended to also enable `disable_main_shop_always_available`, otherwise the main shop in each realm is selectable no matter what is set in this bitfield.
 
 ## `num_gem_packs_received`
 
@@ -98,7 +102,7 @@ A value used by the client to keep track of the amount of ice missiles obtained 
 
 Type: U8
 
-The ingoing deathlink signal. Set to 1 or 2 by the client to indicate a deathlink has been received and the game should kill the player. When the player is dead, this value is set back to 0.
+The ingoing deathlink signal. Set to 1 or 2 by the client to indicate a deathlink has been received and the game should kill the player. When the signal is processed, this value is set back to 0.
 
 Setting the value to 1 is a regular deathlink and will just kill the player as soon as it's able. 2 means it's "shielded" and the game will only kill the player if they don't have the butterfly jar, otherwise it'll just take the jar away.
 
@@ -106,11 +110,23 @@ Setting the value to 1 is a regular deathlink and will just kill the player as s
 
 Type: U8
 
-The outgoing deathlink signal. Set to a non-zero value by the game if the player has died. The client sets it back to 0 after it has processed the signal.
+The outgoing deathlink signal. Set to a non-zero value by the game if the player has died enough times (according to `deathlink_deaths_before_send`). The client sets it back to 0 after it has processed the signal.
 
-The game will intentionally not set this value if the death was a result of an ingoing deathlink, to prevent infinite loops.
+The game will intentionally not count a death if it was a result of an ingoing deathlink, to prevent infinite loops.
 
 The value it's set to determine the reason for the death. A list of values, their causes, and death messages can be found in this spreadsheet (in the "Deathlink Messages" sheet): <https://docs.google.com/spreadsheets/d/14skMNXsPvHhexW8UzYViEYvi8oa6bShPJcKt2d6R3kg/edit?usp=sharing>
+
+## `deathlink_deaths_before_send`
+
+Type: U8
+
+The amount of times the player has to die before the outgoing signal is set. Set to 0 or 1 to make every death send a deathlink signal.
+
+## `deathlink_death_counter`
+
+Type: U8
+
+Used by the mod to keep track of the number of deaths the player has had since the last outgoing deathlink.
 
 ## `infinite_butterfly_jar`
 
@@ -164,7 +180,7 @@ The type of convenience option to present on the pause menu.
 
 Type: Boolean
 
-Initialized to `true` in the **patch** area if the game's tutorial pop-ups should be disabled..
+Initialized to `true` in the **patch** area if the game's tutorial pop-ups should be disabled.
 
 This setting is always on.
 
@@ -305,6 +321,21 @@ Not used by the mod itself, but displayed on the pause screen as the total numbe
 Type: Boolean
 
 Whether the client has access to UniversalTracker, which is needed for showing minimap icons and gem logic on the screen. The mod will show messages saying those features are unavailable if this is set to `false`.
+
+## `trap`
+
+Type: U8
+
+Set to a non-zero value to initiate a trap. This value is set back to 0 when the mod processes the signal. Any potential parameters should be set in `trap_data` before setting `trap`.
+
+1) *Moneybags Spam Call:* Make a random Moneybags dialogue line play, and lock the current music to the shop music for `trap_data` frames.
+2) *Reverse Controls:* Reverse the x-axis on the left and right analog sticks for `trap_data` frames.
+
+## `trap_data`
+
+Type: S32
+
+A generic slot for any parameters the trap signaled in `trap` might need. This value should be written first before `trap`.
 
 ## `xls_shop_sheetcount_ALWAYS_1`
 

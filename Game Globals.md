@@ -62,7 +62,12 @@ Type: S32
 
 Address: `0x80465B60`
 
-The currently selected breath.
+The currently selected breath. This should not be altered while the player is able to use a breath attack, as it can lead to buggy behavior.
+
+- Fire = 1
+- Water = 2
+- Ice = 4
+- Electric = 8
 
 ## Gem Count
 
@@ -82,7 +87,7 @@ The amount of lock picks in the player's inventory.
 
 ## Light Gem Count
 
-Type: S32
+Type: S8
 
 Address: `0x80465BB6`
 
@@ -90,7 +95,7 @@ The global amount of Light Gems collected on the save file.
 
 ## Dark Gem Count
 
-Type: S32
+Type: S8
 
 Address: `0x80465BB7`
 
@@ -98,16 +103,11 @@ The global amount of Dark Gems collected on the save file.
 
 ## Dragon Egg Count
 
-Type: S32
+Type: S8
 
 Address: `0x80465BB8`
 
 The global amount of Dragon Eggs collected on the save file.
-
-- 1: Fire
-- 2: Water
-- 4: Ice
-- 8: Electric
 
 ## Fire Bombs
 

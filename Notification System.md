@@ -1,4 +1,4 @@
-Printed in the Dolphin log window on boot is the addresses for the values controlling the notifications shown on screen.
+Printed in the Dolphin log window on boot are the addresses for the values controlling the notifications shown on screen.
 
 To show a notification, the client sets the color of the text, writes a UTF-16 string, then sets the timer for how long in frames the notification should show. As soon as the timer is set to a non-zero value, the game displays the notification while ticking the timer down. It stops when the timer reaches 0. The client can also force a notification off by setting the timer to 0.
 

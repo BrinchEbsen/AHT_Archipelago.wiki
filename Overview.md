@@ -8,9 +8,11 @@ The client has to know about many addresses to properly interface with the mod, 
 
 ## Version Number
 
-The first address printed in the log is the address for the 32-bit version number for the mod. The version number is increased whenever an update would break compatibility with the client, like if an address changes.
+The first addresses printed in the log are the addresses for the two 16-bit version numbers for the mod, major and minor.
 
-The client should check the version number at this address to make sure it's compatible.
+The major version number is increased whenever an update would break compatibility with the client, like if an address changes. The minor version is increased when an update improves the mod, but doesn't break compatibility with the client.
+
+The client should check the major version number to make sure it's compatible with the mod being used.
 
 ## The Patch/Gamestate System
 
