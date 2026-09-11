@@ -276,7 +276,14 @@ Initialized in the **patch** area to `true` to make a few things happen:
 - Items in the shop don't subtract gems when purchased.
 - Changes the text to say "Unlocked at x Gems" instead of just "x Gems".
 - Makes the "cost" field in the shop item struct be one S32 value instead of two U16 values.
-- If `ut_enabled` is `true`, draws text to the pause menu screen showing how many gems are expected (`total_gems_in_logic`) and how many are available (`total_gems_available`).
+
+## `display_gem_stats`
+
+Type: Boolean
+
+When set to `true`, makes the pause menu display the gem stats. `ut_enabled` must also be turned on.
+
+The gem stats will say how many gems the player has out of the total available (`total_gems_available`), as well as the "required" gems (`total_gems_in_logic`).
 
 ## `teleport_anywhere`
 
@@ -308,13 +315,13 @@ Disables the behavior where a realm's main shop is always selectable on the shop
 
 Type: S32
 
-Not used by the mod itself, but displayed on the pause screen as the number of gems the player is expected to have logic-wise. This is only displayed if `shop_unlock_mode` and `ut_enabled` are on.
+Not used by the mod itself, but displayed on the pause screen as the number of gems the player is expected to have logic-wise. This is only displayed if `display_gem_stats` and `ut_enabled` are on.
 
 ## `total_gems_available`
 
 Type: S32
 
-Not used by the mod itself, but displayed on the pause screen as the total number of gems the player has access to, logic-wise. This is only displayed if `shop_unlock_mode` and `ut_enabled` are on.
+Not used by the mod itself, but displayed on the pause screen as the total number of gems the player has access to, logic-wise. This is only displayed if `display_gem_stats` and `ut_enabled` are on.
 
 ## `ut_enabled`
 

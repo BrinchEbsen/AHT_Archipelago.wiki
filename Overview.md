@@ -52,3 +52,11 @@ Notes:
 - Certain icons have been nudged a bit compared to their actual in-game location, in the cases where icons were overlapping too much, or were placed outside the viewable area on the minimap.
 - Bosses are locations too, but the boss arenas don't have minimaps. Therefore, the checkbox is placed on the boss barrier in the main level the entrance is in.
 - Ball gadget stages don't have minimaps, so a checkbox is placed on the stations that lead to them. The checkbox is green if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.
+
+## Scanmode (debug)
+
+For the purposes of testing, or if a player finds themselves stuck somewhere, the game's dormant "Scanmode" feature is toggleable in this mod.
+
+Scanmode is this game's version of "noclip", letting you fly freely around the game world and through collision.
+
+To toggle the feature, pause the game and hold both triggers down for 1 second, and you'll hear a "click" sound. While holding the triggers, press B to turn Scanmode on/off. When turned on, you can press Z to enter/exit Scanmode while playing.
