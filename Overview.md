@@ -2,17 +2,23 @@ This mod implements several features and patches to allow an external archipelag
 
 It also disables behavior such as collectables increasing a tally on the HUD, so the client has full control over which collectables are given to the player.
 
-## Logging
+## Addresses
 
-The client has to know about many addresses to properly interface with the mod, and these addresses are sometimes subject to change for new mod versions. For convenience, these addresses are printed to Dolphin's log window when the game boots. Make sure you have "OSReport HLE" enabled in the log configuration.
+The client needs to know about the addresses of many of the variables the mod uses, which are subject to change with different versions. When the mod is distributed, an [auto-generated python file](<https://github.com/BrinchEbsen/AHT_Archipelago/blob/master/tools/addresses.py>) is bundled with it, with the intent that the client uses it to update its internal list of addresses to be what the mod expects.
+
+It used to be the case that the addresses were printed to Dolphin's console on boot, but this is no longer the case.
+
+## Spreadsheet
+
+Various information, such as what items are at which indeces in bitfields, can be found in this spreadsheet: <https://docs.google.com/spreadsheets/d/1dUrvFQmCNc4Qwe5to1r0U38F1_cNoaIioqwlfZVNGg4/edit?usp=sharing>
 
 ## Version Number
 
-The first addresses printed in the log are the addresses for the two 16-bit version numbers for the mod, major and minor.
+The mod uses a version numbering system separate from the client, consisting of a major and minor version.
 
 The major version number is increased whenever an update would break compatibility with the client, like if an address changes. The minor version is increased when an update improves the mod, but doesn't break compatibility with the client.
 
-The client should check the major version number to make sure it's compatible with the mod being used.
+The client should check the major version number to make sure it's compatible with the mod being used. The addresses can be found in the [auto-generated python file](<https://github.com/BrinchEbsen/AHT_Archipelago/blob/master/tools/addresses.py>) (`AP_VERSION_MAJOR` and `AP_VERSION_MINOR`).
 
 ## The Patch/Gamestate System
 

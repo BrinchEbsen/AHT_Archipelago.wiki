@@ -1,10 +1,13 @@
 Here are addresses for globals in the game (separate from the custom Archipelago [settings](settings)).
 
+These can also be found in the [auto-generated python file](<https://github.com/BrinchEbsen/AHT_Archipelago/blob/master/tools/addresses.py>).
+
 ## Objectives Array
 
 Type: U32 array of length 16
 
-Address: `0x80465C88`
+Address (NTSC): `0x80465c88`<br>
+Address (PAL): `0x80466760`
 
 The array of flags for [objectives](overview#objective) (a list of relevant ones found [here](objectives)).
 
@@ -25,7 +28,8 @@ bool objective_set = (value & (1 << bit_index)) != 0;
 
 Type U32
 
-Address: `0x80465B88`
+Address (NTSC): `0x80465b88`<br>
+Address (PAL): `0x80466660`
 
 A set of flags for whether the player has certain abilities or items.
 
@@ -60,7 +64,8 @@ Notes:
 
 Type: S32
 
-Address: `0x80465B60`
+Address (NTSC): `0x80465b60`<br>
+Address (PAL): `0x80466760`
 
 The currently selected breath. This should not be altered while the player is able to use a breath attack, as it can lead to buggy behavior.
 
@@ -73,7 +78,8 @@ The currently selected breath. This should not be altered while the player is ab
 
 Type: S32
 
-Address: `0x80465B68`
+Address (NTSC): `0x80465b68`<br>
+Address (PAL): `0x80466640`
 
 The amount of gems collected on the save file.
 
@@ -81,7 +87,8 @@ The amount of gems collected on the save file.
 
 Type S8
 
-Address: `0x80465b70`
+Address (NTSC): `0x80465b70`<br>
+Address (PAL): `0x80466648`
 
 The amount of lock picks in the player's inventory.
 
@@ -89,7 +96,8 @@ The amount of lock picks in the player's inventory.
 
 Type: S8
 
-Address: `0x80465BB6`
+Address (NTSC): `0x80465bb6`<br>
+Address (PAL): `0x8046668e`
 
 The global amount of Light Gems collected on the save file.
 
@@ -97,7 +105,8 @@ The global amount of Light Gems collected on the save file.
 
 Type: S8
 
-Address: `0x80465BB7`
+Address (NTSC): `0x80465bb7`<br>
+Address (PAL): `0x8046668f`
 
 The global amount of Dark Gems collected on the save file.
 
@@ -105,7 +114,8 @@ The global amount of Dark Gems collected on the save file.
 
 Type: S8
 
-Address: `0x80465BB8`
+Address (NTSC): `0x80465bb8`<br>
+Address (PAL): `0x80466690`
 
 The global amount of Dragon Eggs collected on the save file.
 
@@ -113,7 +123,8 @@ The global amount of Dragon Eggs collected on the save file.
 
 Type: S8
 
-Address: `0x80465b74`
+Address (NTSC): `0x80465b74`<br>
+Address (PAL): `0x8046664c`
 
 The amount of fire bombs in the player's inventory.
 
@@ -121,7 +132,8 @@ The amount of fire bombs in the player's inventory.
 
 Type: S8
 
-Address: `0x80465b78`
+Address (NTSC): `0x80465b78`<br>
+Address (PAL): `0x80466650`
 
 The amount of ice missiles in the player's inventory.
 
@@ -129,7 +141,8 @@ The amount of ice missiles in the player's inventory.
 
 Type: S8
 
-Address: `0x80465b7c`
+Address (NTSC): `0x80465b7c`<br>
+Address (PAL): `0x80466654`
 
 The amount of water bombs in the player's inventory.
 
@@ -137,7 +150,8 @@ The amount of water bombs in the player's inventory.
 
 Type: S8
 
-Address: `0x80465b80`
+Address (NTSC): `0x80465b80`<br>
+Address (PAL): `0x80466658`
 
 The amount of electric missiles in the player's inventory.
 
@@ -145,7 +159,8 @@ The amount of electric missiles in the player's inventory.
 
 Type: S32
 
-Address: `0x80465B88`
+Address (NTSC): `0x8046f344`<br>
+Address (PAL): `0x8046fe1c`
 
 The state of the game's "GameLoop" process. The GameLoop is the general process for running the game logic while playing in a save file. If this value is 3 (Running), the player is playing in a savefile.
 
@@ -153,6 +168,7 @@ The state of the game's "GameLoop" process. The GameLoop is the general process 
 
 Type: U8 with bitmask `0x80`
 
-Address: `0x8046F378`
+Address (NTSC): `0x8046f378`<br>
+Address (PAL): `0x8046fe50`
 
 A flag of the game's "GameLoop" process, which is non-zero when the game is in a paused state (for example, if the pause menu has been opened).
