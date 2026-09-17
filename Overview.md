@@ -50,7 +50,11 @@ A persistent flag on the save file that tracks progress, stored in a large [bitf
 
 Icons are displayed on the minimap like a sort of built-in poptracker. The client needs UniversalTracker to show which locations are reachable, so map icons are only enabled when `ut_enabled` is `true`.
 
-The appearance of the icons are checkboxes, which change based on the location's corresponding bits in the [location bitfield](settings#location_bitfield). An icon is green when it is reachable (in logic), and red if not. They are checked if they are collected, and unchecked if not.
+The appearance of the icons are checkboxes, which change based on the location's corresponding bits in the [location bitfield](settings#location_bitfield).
+
+- Red, unchecked: Not in logic, not collected.
+- Yellow, unchecked: In logic, not collected.
+- Green, checked: Collected.
 
 Notes:
 

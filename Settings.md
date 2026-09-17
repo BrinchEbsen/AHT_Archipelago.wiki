@@ -12,7 +12,9 @@ One long bitfield for every location in the multiworld. This includes collectabl
 
 A list of locations and their bitfield indeces are found in the [spreadsheet](overview#spreadsheet) ("Mod Info" tab).
 
-Every element is stored as two bits. The first is 1 if the item has been collected, and the second is 1 if it's deemed "reachable". The "collected" bit is set by the game, the "reachable" bit is set by the client and determines which checkboxes in the minimap are green or red.
+Every element is stored as two bits. The first is 1 if the item has been collected, and the second is 1 if it's deemed "reachable".
+
+The "collected" bit is set by the mod. The "reachable" bit is set by the client and determines the color of the location's minimap icon.
 
 An example algorithm in C to read a specific item at index `i`:
 
