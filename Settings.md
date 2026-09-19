@@ -37,6 +37,8 @@ Type: U8 array of length 2
 
 A bitfield for which of the 14 keyrings have been obtained in this save. Either set by the game if the shop isn't randomized, or by the client if it is.
 
+If `use_key_rings` is turned on, this bitfield will determine which levels the player can open all the chests in.
+
 A list of keyrings and their bitfield indeces are found in the [spreadsheet](overview#spreadsheet) ("Mod Keyrings" tab).
 
 An example algorithm in C to read a specific keyring bit at index `i`:
@@ -57,7 +59,7 @@ Type: U8 array of length 5
 A bitfield for which of the 37 shop pads are enabled in this save.
 If `unlock_all_shops` is enabled, all 37 bits are set by the game when the save is started.
 
-A list of shop pads and their bitfield indeces are found in the [spreadsheet](overview#spreadsheet) ("Mod Keyrings" tab).
+A list of shop pads and their bitfield indeces are found in the [spreadsheet](overview#spreadsheet) ("Mod Shop Pads" tab).
 
 An example algorithm in C to read a specific shop pad bit at index `i`:
 
@@ -167,6 +169,8 @@ Initialized to `true` in the **patch** area if the shop is randomized. If the sh
 Type: Boolean
 
 Initialized to `true` in the **patch** area if keyrings are used. If the shop is randomized, the client is responsible for distributing key rings into the multiworld as items, otherwise they are simply added to the shop list by the game.
+
+`keyring_bitfield` is used to determine which levels the player has keyrings for.
 
 ## `skip_cutscene_button`
 
