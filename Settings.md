@@ -364,6 +364,48 @@ Type: U8 array of length 4
 
 Counters for how many of each trap type have been received. At this time there are 4 trap types defined in the client.
 
+## `minigame_blink_config`
+
+Type: U8
+
+Determines how much of the Blink minigames are accessible.
+
+- 0: Vanilla (no change).
+- 1: Dragon Egg challenge only (NPC will not let you choose the Light Gem challenge).
+- 2: Disabled (NPC doesn't spawn).
+
+## `minigame_sparx_config`
+
+Type: U8
+
+Determines how much of the Sparx minigames are accessible.
+
+- 0: Vanilla (no change).
+- 1: Dragon Egg challenge only (NPC will not let you choose the Light Gem challenge).
+- 2: Disabled (NPC doesn't spawn).
+
+## `minigame_turret_config`
+
+Type: U8
+
+Determines how much of the Turret minigames are accessible.
+
+- 0: Vanilla (no change).
+- 1: Dragon Egg challenge only (NPC will not let you choose the Light Gem challenge).
+- 2: Disabled (NPC doesn't spawn).
+
+If set to 2 (disabled), the lilypads after Fredneck will rise after the nearby Dark Gem has been destroyed.
+
+## `minigame_sgtbyrd_config`
+
+Type: U8
+
+Determines how much of the Sgt. Byrd minigames are accessible.
+
+- 0: Vanilla (no change).
+- 1: Dragon Egg challenge only (NPC will not let you choose the Light Gem challenge).
+- 2: Disabled (NPC doesn't spawn).
+
 ## `xls_shop_sheetcount_ALWAYS_1`
 
 Type: S32
