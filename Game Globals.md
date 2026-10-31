@@ -81,7 +81,18 @@ Type: S32
 Address (NTSC): `0x80465b68`<br>
 Address (PAL): `0x80466640`
 
-The amount of gems collected on the save file.
+The player's current amount of gems.
+
+## Total Gem Count
+
+Type: S32
+
+Address (NTSC): `0x80465b6c`<br>
+Address (PAL): `0x80466644`
+
+The total amount of gems collected on the save file, not counting any gems spent on the shop.
+
+*Note that this was actually mostly unused and broken in the vanilla game, it has been tweaked in the mod to actually reflect the total gem count on the save file.*
 
 ## Lock Pick Count
 

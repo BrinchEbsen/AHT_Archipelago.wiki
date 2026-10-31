@@ -48,20 +48,22 @@ A persistent flag on the save file that tracks progress, stored in a large [bitf
 
 ## Map Icons
 
-Icons are displayed on the minimap like a sort of built-in poptracker. The client needs UniversalTracker to show which locations are reachable, so map icons are only enabled when `ut_enabled` is `true`.
+Icons are displayed on the minimap like a sort of built-in poptracker. The client needs UniversalTracker to show which locations are reachable, so map icons are only enabled when [ut_enabled](settings#ut_enabled) is `true`.
 
 The appearance of the icons are checkboxes, which change based on the location's corresponding bits in the [location bitfield](settings#location_bitfield).
 
 - Red, unchecked: Not in logic, not collected.
+- Red, unchecked, and flashing yellow: In logic with *tricks*, not collected.
 - Yellow, unchecked: In logic, not collected.
 - Green, checked: Collected.
 
 Notes:
 
 - Icons for fireworks will only be shown if [`fireworks_are_randomized`](settings#fireworks_are_randomized) is `true`.
+- Icons for minigames will only be shown if their configuration in the settings is not set to "disabled" (2).
 - Certain icons have been nudged a bit compared to their actual in-game location, in the cases where icons were overlapping too much, or were placed outside the viewable area on the minimap.
 - Bosses are locations too, but the boss arenas don't have minimaps. Therefore, the checkbox is placed on the boss barrier in the main level the entrance is in.
-- Ball gadget stages don't have minimaps, so a checkbox is placed on the stations that lead to them. The checkbox is green if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.
+- Ball gadget stages don't have minimaps, so a checkbox is placed on the stations that lead to them. The checkbox is yellow if all locations inside the ball gadget level are reachable, and the checkbox is checked if all locations inside are collected.
 
 ## Scanmode (debug)
 
